@@ -1,4 +1,4 @@
-gitimport { ArrowUpRight, BadgeCheck, Sparkles } from 'lucide-react';
+import { ArrowUpRight, BadgeCheck, Sparkles } from 'lucide-react';
 import { Link, Outlet } from 'react-router-dom';
 import heroArtwork from '../../assets/skillorbit-hero.png';
 import { SkillOrbitLogo } from '../../components/common/SkillOrbitLogo';

@@ -17,7 +17,11 @@ import { userRouter } from './routes/user.routes.js';
 
 export const app = express();
 app.use(helmet());
-app.use(cors({ origin: env.clientUrl, methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], allowedHeaders: ['Content-Type', 'Authorization'] }));
+app.use(cors({
+  origin: env.clientUrls,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 app.use(express.json({ limit: '1mb' }));
 if (env.nodeEnv !== 'test') app.use(morgan('dev'));
 

@@ -47,6 +47,29 @@ npm run dev
 
 Open the URL printed by Vite (default `http://localhost:5173`). The API health endpoint is `http://localhost:5000/health`.
 
+## Deploying to Render and Vercel
+
+`localhost:5000` is only for local development. Vite replaces `VITE_API_URL` **when Vercel builds the frontend**, so adding the variable requires a new Vercel deployment.
+
+1. Deploy `backend` to Render with build command `npm ci` and start command `npm start`. Do not set `PORT`; Render supplies it automatically. Set `NODE_ENV=production`, `MONGODB_URI`, and `JWT_SECRET` in Render.
+2. Deploy `frontend` to Vercel with root directory `frontend`, build command `npm run build`, and output directory `dist`.
+3. In Vercel, add this production environment variable, substituting your actual Render service URL:
+
+   ```text
+   VITE_API_URL=https://your-render-service.onrender.com/api/v1
+   ```
+
+4. In Render, set `CLIENT_URL` to the exact Vercel production origin, with no trailing slash. For example:
+
+   ```text
+   CLIENT_URL=https://your-project.vercel.app
+   ```
+
+   To allow a Vercel preview as well, separate origins with a comma.
+5. Redeploy Render after changing `CLIENT_URL`, then redeploy Vercel after changing `VITE_API_URL`.
+
+Verify the backend at `https://your-render-service.onrender.com/health` before testing registration or login. The deployed frontend now deliberately refuses to use `localhost:5000` when its API URL has not been configured.
+
 ## API Overview
 
 | Method | Path | Authentication | Purpose |

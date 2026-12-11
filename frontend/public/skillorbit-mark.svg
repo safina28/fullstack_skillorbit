@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <title>SkillOrbit</title>
+  <g stroke="#6d4aff" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="24" cy="24" rx="17.2" ry="10.8" transform="rotate(-35 24 24)" stroke-width="1.8" opacity=".82"/>
+    <path d="M31.3 16.7c-1.6-2-4.1-3.1-7.3-3.1-4.3 0-7.3 2.3-7.3 5.5 0 3.1 2.4 4.6 7.3 5.6 4.9 1 7.3 2.5 7.3 5.6 0 3.2-3 5.5-7.3 5.5-3.2 0-5.8-1.2-7.5-3.2" stroke-width="2.7"/>
+    <path d="m36.7 14.3 2.5-2.5M11.3 33.7l-2.5 2.5" stroke-width="1.8"/>
+  </g>
+  <circle cx="40" cy="11" r="2.6" fill="#6d4aff"/>
+  <circle cx="8" cy="37" r="2.6" fill="#6d4aff"/>
+</svg>
